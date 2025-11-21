@@ -411,7 +411,7 @@ export default function Hero() {
       <header className="header">
         <a className="brand" href="#" onClick={handleExternalRedirect}>
           <Image
-            src="/logo.png"
+            src="/logo-dark.png"
             alt="xPay"
             width={100}
             height={24}
