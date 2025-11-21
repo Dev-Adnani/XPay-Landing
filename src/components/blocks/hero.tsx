@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { handleExternalRedirect } from "@/lib/utils";
+import "./hero-animations.css";
 
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -98,335 +99,15 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="minimal-root">
-      <style>{`
-@import url('https://fonts.cdnfonts.com/css/hubot-sans');
-
-.minimal-root, .minimal-root * {
-  box-sizing: border-box;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-.minimal-root {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  overflow: hidden;
-  --bg: #fafafa;
-  --fg: #0a0a0a;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --accent: #f3f4f6;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: 'Hubot Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-}
-
-/* header */
-.header {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  padding: 20px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  z-index: 10;
-  gap: 32px;
-}
-
-.brand {
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--fg);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.brand img {
-  height: 24px;
-  width: auto;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex: 1;
-  justify-content: center;
-}
-
-.nav-link {
-  font-size: 14px;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.2s;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.nav-link:hover {
-  color: var(--fg);
-}
-
-.nav-cta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.cta {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 10px;
-  background: white;
-  color: var(--fg);
-  border: 1px solid var(--border);
-  font-size: 13px;
-  line-height: 36px;
-  cursor: pointer;
-  transition: background 0.2s;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  white-space: nowrap;
-}
-
-.cta:hover { 
-  background: #f9fafb; 
-}
-
-@media (max-width: 1024px) {
-  .nav {
-    display: none;
-  }
-  
-  .header {
-    justify-content: space-between;
-  }
-}
-
-/* hero center */
-.hero {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.yc-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(135deg, #FF6A00 0%, #F26522 100%);
-  border: none;
-  padding: 6px 12px;
-  border-radius: 8px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(255, 106, 0, 0.25);
-  font-weight: 600;
-}
-
-.kicker {
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-
-.title {
-  font-weight: 600;
-  font-size: clamp(32px, 8vw, 88px);
-  line-height: 0.95;
-  margin: 0;
-  color: var(--fg);
-  text-shadow: none;
-}
-
-.subtitle {
-  margin-top: 18px;
-  font-size: clamp(14px, 2.2vw, 18px);
-  color: var(--muted);
-}
-
-/* accent lines container */
-.accent-lines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* base line visuals */
-.hline, .vline {
-  position: absolute;
-  background: var(--border);
-  opacity: .75;
-  will-change: transform, opacity;
-}
-
-/* horizontal lines */
-.hline {
-  height: 1px; left: 0; right: 0;
-  transform: scaleX(0);
-  transform-origin: 50% 50%;
-  animation: drawX 800ms cubic-bezier(.22,.61,.36,1) forwards;
-}
-
-.hline:nth-child(1){ top: 20%; animation-delay: 150ms; }
-.hline:nth-child(2){ top: 50%; animation-delay: 280ms; }
-.hline:nth-child(3){ top: 80%; animation-delay: 410ms; }
-
-/* vertical lines */
-.vline {
-  width: 1px; top: 0; bottom: 0;
-  transform: scaleY(0);
-  transform-origin: 50% 0%;
-  animation: drawY 900ms cubic-bezier(.22,.61,.36,1) forwards;
-}
-
-.vline:nth-child(4){ left: 20%; animation-delay: 520ms; }
-.vline:nth-child(5){ left: 50%; animation-delay: 640ms; }
-.vline:nth-child(6){ left: 80%; animation-delay: 760ms; }
-
-/* subtle gradient shimmer while drawing */
-.hline::after, .vline::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background: linear-gradient(90deg, transparent, rgba(10,10,10,.15), transparent);
-  opacity:0;
-  animation: shimmer 900ms ease-out forwards;
-}
-
-.hline:nth-child(1)::after{ animation-delay: 150ms; }
-.hline:nth-child(2)::after{ animation-delay: 280ms; }
-.hline:nth-child(3)::after{ animation-delay: 410ms; }
-.vline:nth-child(4)::after{ animation-delay: 520ms; }
-.vline:nth-child(5)::after{ animation-delay: 640ms; }
-.vline:nth-child(6)::after{ animation-delay: 760ms; }
-
-/* keyframes */
-@keyframes drawX {
-  0% { transform: scaleX(0); opacity: 0; }
-  60% { opacity: .9; }
-  100% { transform: scaleX(1); opacity: .75; }
-}
-
-@keyframes drawY {
-  0% { transform: scaleY(0); opacity: 0; }
-  60% { opacity: .9; }
-  100% { transform: scaleY(1); opacity: .75; }
-}
-
-@keyframes shimmer {
-  0% { opacity: .0; }
-  30% { opacity: .25; }
-  100% { opacity: 0; }
-}
-
-/* canvas */
-.particleCanvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: .4;
-  z-index: 2;
-}
-
-/* watermark pattern */
-.watermark-pattern {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-  mask-image: 
-    linear-gradient(to bottom, transparent 0%, transparent 15%, black 20%),
-    radial-gradient(ellipse 600px 400px at center, transparent 42%, black 50%);
-  -webkit-mask-image: 
-    linear-gradient(to bottom, transparent 0%, transparent 15%, black 20%),
-    radial-gradient(ellipse 600px 400px at center, transparent 42%, black 50%);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
-}
-
-.watermark-item {
-  position: absolute;
-  font-size: 24px;
-  font-weight: 900;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(156, 163, 175, 0.5);
-  text-stroke: 1.5px rgba(156, 163, 175, 0.5);
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-  opacity: 0.6;
-  animation: watermarkFloat 8s ease-in-out infinite;
-  transform-origin: center;
-}
-
-@keyframes watermarkFloat {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translateY(-10px) scale(1.05);
-    opacity: 0.5;
-  }
-}
-
-/* footer section (copy) */
-.content {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  padding: 32px 24px;
-  border-top: 1px solid var(--border);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  gap: 6px;
-  z-index: 5;
-}
-
-.content .tag {
-  font-size: 12px;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.content .heading {
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--fg);
-}
-
-.content .desc {
-  font-size: 14px;
-  color: var(--muted);
-  max-width: 680px;
-}
-      `}</style>
+    <section className="relative w-full min-h-screen overflow-hidden bg-[#fafafa] text-[#0a0a0a] antialiased" style={{ fontFamily: "'Hubot Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'" }}>
 
       {/* Header */}
-      <header className="header">
-        <a className="brand" href="#" onClick={handleExternalRedirect}>
+      <header className="absolute top-0 left-0 right-0 px-6 py-5 flex items-center justify-between lg:justify-between border-b border-[#e5e7eb] z-10 gap-8">
+        <a 
+          className="text-sm tracking-[0.06em] uppercase text-[#0a0a0a] no-underline flex items-center gap-2 flex-shrink-0" 
+          href="#" 
+          onClick={handleExternalRedirect}
+        >
           <Image
             src="/logo-dark.png"
             alt="xPay"
@@ -435,9 +116,9 @@ export default function Hero() {
             className="h-6 w-auto"
           />
         </a>
-        <nav className="nav">
+        <nav className="hidden lg:flex items-center gap-6 flex-1 justify-center">
           <a 
-            className="nav-link" 
+            className="text-sm text-[#6b7280] no-underline transition-colors duration-200 cursor-pointer whitespace-nowrap hover:text-[#0a0a0a]" 
             href="#products"
             onClick={(e) => {
               e.preventDefault();
@@ -448,7 +129,7 @@ export default function Hero() {
             Products
           </a>
           <a 
-            className="nav-link" 
+            className="text-sm text-[#6b7280] no-underline transition-colors duration-200 cursor-pointer whitespace-nowrap hover:text-[#0a0a0a]" 
             href="#pricing"
             onClick={(e) => {
               e.preventDefault();
@@ -459,7 +140,7 @@ export default function Hero() {
             Pricing
           </a>
           <a 
-            className="nav-link" 
+            className="text-sm text-[#6b7280] no-underline transition-colors duration-200 cursor-pointer whitespace-nowrap hover:text-[#0a0a0a]" 
             href="#blogs"
             onClick={(e) => {
               e.preventDefault();
@@ -469,7 +150,7 @@ export default function Hero() {
             Blogs
           </a>
           <a 
-            className="nav-link" 
+            className="text-sm text-[#6b7280] no-underline transition-colors duration-200 cursor-pointer whitespace-nowrap hover:text-[#0a0a0a]" 
             href="#faqs"
             onClick={(e) => {
               e.preventDefault();
@@ -480,7 +161,7 @@ export default function Hero() {
             FAQs
           </a>
           <a 
-            className="nav-link" 
+            className="text-sm text-[#6b7280] no-underline transition-colors duration-200 cursor-pointer whitespace-nowrap hover:text-[#0a0a0a]" 
             href="#careers"
             onClick={(e) => {
               e.preventDefault();
@@ -490,9 +171,9 @@ export default function Hero() {
             Careers
           </a>
         </nav>
-        <div className="nav-cta">
+        <div className="flex items-center gap-3 flex-shrink-0">
           <button 
-            className="cta" 
+            className="h-9 px-3.5 rounded-[10px] bg-white text-[#0a0a0a] border border-[#e5e7eb] text-[13px] leading-9 cursor-pointer transition-colors duration-200 shadow-[0_1px_2px_rgba(0,0,0,0.05)] whitespace-nowrap hover:bg-[#f9fafb]" 
             type="button" 
             onClick={() => {
               const contactSection = document.querySelector('[data-contact]');
@@ -509,29 +190,42 @@ export default function Hero() {
       </header>
 
       {/* Particles */}
-      <canvas ref={canvasRef} className="particleCanvas" />
+      <canvas 
+        ref={canvasRef} 
+        className="absolute inset-0 w-full h-full pointer-events-none mix-blend-multiply opacity-40 z-[2]" 
+      />
 
       {/* Accent Lines (now animated on mount) */}
-      <div className="accent-lines">
-        <div className="hline" />
-        <div className="hline" />
-        <div className="hline" />
-        <div className="vline" />
-        <div className="vline" />
-        <div className="vline" />
+      <div className="absolute inset-0 pointer-events-none z-[1]">
+        <div className="hero-hline absolute h-px left-0 right-0 top-[20%] bg-[#e5e7eb] opacity-75 will-change-transform origin-center scale-x-0" />
+        <div className="hero-hline absolute h-px left-0 right-0 top-[50%] bg-[#e5e7eb] opacity-75 will-change-transform origin-center scale-x-0" />
+        <div className="hero-hline absolute h-px left-0 right-0 top-[80%] bg-[#e5e7eb] opacity-75 will-change-transform origin-center scale-x-0" />
+        <div className="hero-vline absolute w-px top-0 bottom-0 left-[20%] bg-[#e5e7eb] opacity-75 will-change-transform origin-top scale-y-0" />
+        <div className="hero-vline absolute w-px top-0 bottom-0 left-[50%] bg-[#e5e7eb] opacity-75 will-change-transform origin-top scale-y-0" />
+        <div className="hero-vline absolute w-px top-0 bottom-0 left-[80%] bg-[#e5e7eb] opacity-75 will-change-transform origin-top scale-y-0" />
       </div>
 
       {/* Watermark Pattern Background */}
-      <div className="watermark-pattern">
+      <div 
+        className="absolute inset-0 pointer-events-none z-[1] overflow-hidden"
+        style={{
+          maskImage: 'linear-gradient(to bottom, transparent 0%, transparent 15%, black 20%), radial-gradient(ellipse 600px 400px at center, transparent 42%, black 50%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, transparent 15%, black 20%), radial-gradient(ellipse 600px 400px at center, transparent 42%, black 50%)',
+          maskComposite: 'intersect',
+          WebkitMaskComposite: 'source-in',
+        }}
+      >
         {Array.from({ length: 50 }).map((_, i) => (
           <div
             key={i}
-            className="watermark-item"
+            className="hero-watermark-item absolute text-2xl font-black text-transparent whitespace-nowrap opacity-60 origin-center"
             style={{
               left: `${(i % 10) * 10}%`,
               top: `${Math.floor(i / 10) * 12}%`,
               animationDelay: `${i * 0.1}s`,
-            }}
+              WebkitTextStroke: '1.5px rgba(156, 163, 175, 0.5)',
+              letterSpacing: '0.1em',
+            } as React.CSSProperties}
           >
             XPAY
           </div>
@@ -539,27 +233,33 @@ export default function Hero() {
       </div>
 
       {/* Hero */}
-      <main className="hero">
+      <main className="absolute inset-0 grid place-items-center text-center pointer-events-none z-[5]">
         <div>
-          <div className="yc-badge">
+          <div className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.1em] uppercase text-white bg-gradient-to-br from-[#FF6A00] to-[#F26522] border-0 py-1.5 px-3 rounded-lg mb-4 shadow-[0_2px_8px_rgba(255,106,0,0.25)] font-semibold">
             <span>Y Combinator</span>
-            <span style={{ opacity: 0.9 }}>W24</span>
+            <span className="opacity-90">W24</span>
           </div>
-          <div className="kicker">Go Global, Effortlessly</div>
-          <h1 className="title">
+          <div className="text-xs tracking-[0.14em] uppercase text-[#6b7280] mb-3.5">
+            Go Global, Effortlessly
+          </div>
+          <h1 className="font-semibold text-[clamp(32px,8vw,88px)] leading-[0.95] m-0 text-[#0a0a0a]">
             Experience the Future<br/>of Selling Globally
           </h1>
-          <p className="subtitle">
+          <p className="mt-4.5 text-[clamp(14px,2.2vw,18px)] text-[#6b7280]">
             Accept payments from 110+ currencies and 150+ countries. Billing, tax, and payments—all in one platform.
           </p>
         </div>
       </main>
 
       {/* Bottom content */}
-      <section className="content">
-        <div className="tag">Built for Global Scale</div>
-        <div className="heading">Billing. Tax. Payments. All in One.</div>
-        <p className="desc">
+      <section className="absolute left-0 right-0 bottom-0 py-8 px-6 border-t border-[#e5e7eb] grid place-items-center text-center gap-1.5 z-[5]">
+        <div className="text-xs text-[#6b7280] tracking-[0.08em] uppercase">
+          Built for Global Scale
+        </div>
+        <div className="text-[22px] font-semibold text-[#0a0a0a]">
+          Billing. Tax. Payments. All in One.
+        </div>
+        <p className="text-sm text-[#6b7280] max-w-[680px]">
           Expand internationally with ease. We handle billing operations, sales tax compliance, and global payments—so you can focus on building.
         </p>
       </section>
