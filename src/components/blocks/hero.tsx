@@ -221,6 +221,23 @@ export default function Hero() {
   z-index: 5;
 }
 
+.yc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #FF6A00 0%, #F26522 100%);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(255, 106, 0, 0.25);
+  font-weight: 600;
+}
+
 .kicker {
   font-size: 12px;
   letter-spacing: 0.14em;
@@ -524,6 +541,10 @@ export default function Hero() {
       {/* Hero */}
       <main className="hero">
         <div>
+          <div className="yc-badge">
+            <span>Y Combinator</span>
+            <span style={{ opacity: 0.9 }}>W24</span>
+          </div>
           <div className="kicker">Go Global, Effortlessly</div>
           <h1 className="title">
             Experience the Future<br/>of Selling Globally
